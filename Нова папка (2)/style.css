@@ -1,0 +1,196 @@
+/* Загальні налаштування */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    color: #38271f;
+    background: #f4eee8;
+}
+
+/* Основний каркас Grid за схемою A: header / nav-main-aside / footer */
+.page {
+    display: grid;
+    /* Три колонки відповідають параметрам варіанта №1 */
+    grid-template-columns: 180px 1fr 220px;
+    /* Іменовані області задають розташування основних блоків */
+    grid-template-areas:
+        "header header header"
+        "nav main aside"
+        "footer footer footer";
+    gap: 16px;
+    min-height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.header {
+    grid-area: header;
+    padding: 24px;
+    text-align: center;
+    color: #fff;
+    background: #68432f;
+    border-radius: 12px;
+}
+.brand {
+    color: #fff;
+    text-decoration: none;
+    font-size: 30px;
+    font-weight: bold;
+}
+.header p { margin: 8px 0 0; }
+.menu {
+    grid-area: nav;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-self: start;
+    padding: 20px;
+    background: #dfc4a8;
+    border-radius: 12px;
+}
+.menu a {
+    display: block;
+    padding: 11px 10px;
+    color: #38271f;
+    background: #f8eee3;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+.menu a:hover, .menu a.active {
+    color: #fff;
+    background: #80563d;
+}
+.main {
+    grid-area: main;
+    min-width: 0;
+    padding: 22px;
+    background: #fffaf5;
+    border-radius: 12px;
+}
+.main h2 { margin-top: 0; }
+.intro, .text-panel { line-height: 1.65; }
+.aside {
+    grid-area: aside;
+    align-self: start;
+    padding: 20px;
+    line-height: 1.6;
+    background: #dfc4a8;
+    border-radius: 12px;
+}
+.aside h2 { margin-top: 0; font-size: 20px; }
+.aside a { display: block; margin: 10px 0; color: #38271f; }
+.hours { margin-top: 24px; }
+.footer {
+    grid-area: footer;
+    padding: 18px;
+    text-align: center;
+    color: #fff;
+    background: #68432f;
+    border-radius: 12px;
+}
+.footer p { margin: 8px 0; }
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+.footer a { color: #fff; }
+.welcome {
+    padding: 24px;
+    margin-bottom: 22px;
+    background: #f0dfce;
+    border-radius: 12px;
+    line-height: 1.6;
+}
+.welcome h2 { font-size: 27px; margin: 6px 0 10px; }
+.eyebrow { letter-spacing: 2px; font-size: 12px; font-weight: bold; }
+.button-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 11px 16px;
+    color: #fff;
+    background: #68432f;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+.feature {
+    padding: 16px;
+    background: #ead5bf;
+    border-radius: 10px;
+    line-height: 1.5;
+}
+.feature span { font-size: 28px; }
+.feature h3 { margin-bottom: 6px; }
+.feature a, .more-link a { color: #68432f; font-weight: bold; }
+.more-link { margin-top: 22px; }
+.gallery {
+    display: grid;
+    /* Кожна картка має мінімум 200px, а кількість колонок браузер підбирає сам */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+}
+.card {
+    min-height: 120px;
+    padding: 16px;
+    text-align: center;
+    background: #ead5bf;
+    border: 1px solid #d5b99e;
+    border-radius: 10px;
+}
+.card .emoji { display: block; font-size: 32px; }
+.card h3 { margin: 8px 0; }
+.card p { margin-bottom: 0; font-size: 14px; line-height: 1.5; }
+.text-panel {
+    padding: 20px;
+    background: #f0dfce;
+    border-radius: 10px;
+}
+.offer-list { display: grid; gap: 14px; }
+.offer-item {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 16px;
+    background: #ead5bf;
+    border-radius: 10px;
+}
+.offer-item > span { font-size: 28px; }
+.offer-item h3 { margin: 0 0 6px; }
+.offer-item p { margin: 0; line-height: 1.5; }
+.offer-item a { grid-column: 2; color: #68432f; font-weight: bold; }
+.note { font-size: 13px; color: #705d50; }
+
+/* На екранах до 768px усі основні блоки стають в одну колонку в заданому порядку */
+@media (max-width: 768px) {
+    .page {
+        /* Для телефона використовується одна колонка */
+        grid-template-columns: 1fr;
+        /* Порядок: header, nav, main, aside, footer */
+        grid-template-areas:
+            "header"
+            "nav"
+            "main"
+            "aside"
+            "footer";
+    }
+    .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .menu a { flex: 1 1 110px; text-align: center; }
+    body { padding: 10px; }
+    .header, .main, .aside { padding: 17px; }
+    .brand { font-size: 25px; }
+    .offer-item { grid-template-columns: 48px 1fr; }
+}
